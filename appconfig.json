@@ -1,0 +1,14 @@
+{
+  "appName": "World Alert",
+  "description": "Alerts you when the Roar of Osseous or the shield pylons are active, and shows the Voice of Seren.",
+  "appUrl": "./index.html",
+  "configUrl": "./appconfig.json",
+  "iconUrl": "./assets/icon.png",
+  "defaultWidth": 290,
+  "defaultHeight": 360,
+  "minWidth": 230,
+  "minHeight": 130,
+  "requestHandlers": [],
+  "activators": [],
+  "permissions": "pixel,gamestate,overlay"
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>World Alert</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- The hash makes sure that nobody can change this file -->
+  <script src="https://www.unpkg.com/alt1@0.1.3/dist/base/index.js" crossorigin="anonymous"
+    integrity="sha384-SH8zHr5lhNGRUmUYySZyazRoJM9zep3+K2On1e/f7PoP9NZFZTe04m5nfE3wq8gh"></script>
+</head>
+
+<body>
+  <div class="header">
+    <span id="statusDot" class="dot"></span>
+    <span id="status">Loading...</span>
+    <button id="settingsButton" class="icon-button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 2h4l.6 2.900 2 .85 2.500-1.600 2.800 2.800-1.600 2.500.85 2L24 12v0l-2.850 2.550-.85 2 1.600 2.500-2.800 2.800-2.500-1.600-2 .85L14 24h-4l-.6-2.900-2-.85-2.500 1.600-2.800-2.800 1.600-2.500-.85-2L0 12l2.850-2.550.85-2-1.600-2.500 2.800-2.800 2.500 1.600 2-.85zM12 8.500a3.700 3.700 0 1 0 0 7.400 3.700 3.700 0 0 0 0-7.400z"/></svg></button>
+  </div>
+
+  <a id="install" class="button d-none">Add to Alt1</a>
+
+  <div id="settings" class="panel d-none">
+    <label class="setting">Alert for the Roar <input id="roarSetting" type="checkbox"></label>
+    <label class="setting">Alert for the pylons <input id="pylonSetting" type="checkbox"></label>
+    <div class="setting">Alert for the Voice of Seren in</div>
+    <div id="districts"></div>
+    <label class="setting" title="Looks up the Voice at the RuneScape Wiki when the app didn't see it">Ask the wiki for the Voice <input id="wikiSetting" type="checkbox"></label>
+    <label class="setting">Message on top of the game <input id="messageSetting" type="checkbox"></label>
+    <label class="setting">Sound
+      <select id="volumeSetting">
+        <option value="0">Off</option>
+        <option value="1">Soft</option>
+        <option value="2">Normal</option>
+        <option value="4">Loud</option>
+      </select>
+    </label>
+    <button id="testButton" class="button">Test the alert</button>
+    <div id="players" class="clan">
+      <label class="setting"><b>Share with other players</b> <input id="playersSetting" type="checkbox"></label>
+      <p id="playersState"></p>
+    </div>
+    <div class="clan">
+      <b>Clan code</b>
+      <p id="codeState"></p>
+      <form id="codeForm">
+        <input id="code" type="password" autocomplete="off" aria-label="Clan code">
+        <button class="button">Save</button>
+      </form>
+      <button id="forgetButton" class="link">Remove the code</button>
+    </div>
+    <p id="notice">Created using intellectual property belonging to Jagex Limited under the terms of Jagex's Fan Content Policy. This content is not endorsed by or affiliated with Jagex.</p>
+  </div>
+
+  <div id="roar" class="event panel">
+    <div class="title"><b>Roar of Osseous</b><span id="roarTime" class="time"></span></div>
+    <div id="roarPlace" class="place">Anachronia</div>
+    <div id="roarState" class="state"></div>
+    <div id="roarBar" class="bar"></div>
+  </div>
+
+  <div id="pylon" class="event panel">
+    <div class="title"><b>Shield pylons</b><span id="pylonTime" class="time"></span></div>
+    <div id="pylonPlace" class="place">Kharid-et</div>
+    <div id="pylonState" class="state"></div>
+    <div id="pylonBar" class="bar"></div>
+  </div>
+
+  <div id="voice" class="event panel">
+    <div class="title"><b id="voiceName">Voice of Seren</b><span id="voiceTime" class="time"></span></div>
+    <div id="voicePlace" class="place">Prifddinas</div>
+    <div id="voiceState" class="state"></div>
+    <div id="voiceBar" class="bar"></div>
+  </div>
+
+  <details id="reader">
+    <summary>What the app reads</summary>
+    <ul id="lines"></ul>
+  </details>
+</body>
+
+<script src="scripts/chatreader.js"></script>
+<script src="scripts/events.js"></script>
+<script src="scripts/voice.js"></script>
+<script src="scripts/share.js"></script>
+<script src="scripts/players.js"></script>
+<script src="scripts/app.js"></script>
+
+</html>

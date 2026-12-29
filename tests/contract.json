@@ -1,0 +1,46 @@
+{
+  "comment": "What the app and the server agreed on. Both have this file, change both.",
+  "minutes": {
+    "roar": 65,
+    "pylon": 30
+  },
+  "districts": [
+    "Amlodd",
+    "Cadarn",
+    "Crwys",
+    "Hefin",
+    "Iorwerth",
+    "Ithell",
+    "Meilyr",
+    "Trahaearn"
+  ],
+  "message": {
+    "id": "0123456789abcdef0123456789abcdef",
+    "seen": {
+      "roar": 1000
+    },
+    "voice": {
+      "hour": 1798466400000,
+      "names": [
+        "Hefin",
+        "Meilyr"
+      ]
+    },
+    "watched": 301000,
+    "quiet": 1000
+  },
+  "answer": {
+    "events": {
+      "roar": 1000
+    },
+    "voice": {
+      "hour": 1798466400000,
+      "names": [
+        "Hefin",
+        "Meilyr"
+      ]
+    },
+    "number": "ABCD-1234",
+    "next": 60
+  }
+}

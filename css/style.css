@@ -1,0 +1,321 @@
+/* Avoid recent CSS, the browser in Alt1 can be older */
+:root {
+  --back: #101722;
+  --back-light: #1f2d42;
+  --panel: rgba(6, 10, 17, 0.6);
+  --line: rgba(150, 175, 210, 0.25);
+  --gold: #e9bd66;
+  --text: #edf0f5;
+  --muted: #a9b5c6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--back);
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  color: var(--text);
+  background: radial-gradient(circle at 50% -40px, var(--back-light), var(--back) 260px) no-repeat var(--back);
+  font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+.d-none {
+  display: none !important;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  margin-bottom: 7px;
+}
+
+#status {
+  flex: 1;
+  margin: 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e5674f;
+}
+
+.dot.good {
+  background: #64c878;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--gold);
+  background: rgba(233, 189, 102, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.icon-button svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.icon-button:hover {
+  color: #1a130a;
+  background: var(--gold);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* ---------- Events ---------- */
+
+.event {
+  position: relative;
+  min-height: 82px;
+  margin-bottom: 7px;
+  padding: 7px 10px 10px;
+  overflow: hidden;
+}
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.time {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.place,
+.state {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.active .state {
+  color: var(--text);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+}
+
+#roar.active {
+  border-color: #e58a3c;
+}
+
+#roar .time {
+  color: #ffb066;
+}
+
+#roar .bar {
+  background: #e58a3c;
+}
+
+#pylon.active {
+  border-color: #a67be0;
+}
+
+#pylon .time {
+  color: #cdb0f7;
+}
+
+#pylon .bar {
+  background: #a67be0;
+}
+
+#voice.active {
+  border-color: #4fb5ae;
+}
+
+#voice .time {
+  color: #8ce0d9;
+}
+
+#voice .bar {
+  background: #4fb5ae;
+}
+
+/* ---------- Settings ---------- */
+
+#settings {
+  margin-bottom: 7px;
+  padding: 5px 10px 10px;
+}
+
+.setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 27px;
+}
+
+.setting input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+
+.setting select {
+  width: 96px;
+  height: 24px;
+  color: var(--text);
+  background: #0a1019;
+  border: 1px solid #44546b;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  margin: 5px 0 7px;
+  padding: 4px 12px;
+  color: #1a130a;
+  background: var(--gold);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #ffdc96;
+}
+
+#settings .button {
+  margin-bottom: 0;
+}
+
+#districts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 4px 8px;
+  color: var(--muted);
+}
+
+#districts label {
+  display: flex;
+  align-items: center;
+  min-height: 23px;
+}
+
+#districts input {
+  width: 15px;
+  height: 15px;
+  margin: 0 7px 0 0;
+  accent-color: var(--gold);
+}
+
+.clan {
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.clan p {
+  margin: 2px 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#codeForm {
+  display: flex;
+}
+
+#code {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  margin-right: 6px;
+  padding: 0 6px;
+  color: var(--text);
+  background: #0a1019;
+  border: 1px solid #44546b;
+  border-radius: 5px;
+}
+
+#codeForm .button {
+  width: auto;
+  margin: 0;
+}
+
+.link {
+  padding: 0;
+  color: var(--gold);
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#notice {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* ---------- Chat ---------- */
+
+#reader {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+summary {
+  cursor: pointer;
+}
+
+#lines {
+  max-height: 150px;
+  margin: 5px 0 0;
+  padding: 5px 8px;
+  overflow-y: auto;
+  list-style: none;
+  background: #05080d;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
