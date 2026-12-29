@@ -2,8 +2,9 @@
 
 const storageKey = "worldAlert";
 
-// As long as the server isn't online, only a computer that runs it itself can use it
-const playersUrl = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787/sync" : "";
+// A test on this computer never reaches the real server
+const playersUrl = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787/sync"
+  : "https://worldalert-server.worldalert.workers.dev/sync";
 
 const element = id => document.getElementById(id);
 const hasAlt1 = Boolean(window.alt1);

@@ -18,15 +18,14 @@
 - **Counts down**: 65 minutes for the Roar of Osseous on Anachronia, 30 minutes for the shield pylons at Kharid-et.
 - **Knows how much is left** when the broadcast was already in your chat before you opened the app. This needs times in the chat.
 - **Shows the Voice of Seren** of this hour. When you are in Prifddinas it sees the icons on your screen, otherwise it asks the RuneScape Wiki. The wiki gets it from players too and doesn't know most hours. You can get an alert for the districts you choose.
-
-- **Shares with other players**, so you also know what started before you logged in. See below. This isn't online yet.
+- **Shares with other players**, so you also know what started before you logged in. See below. This is new and needs enough players, so at first you will mostly see what your own app saw.
 
 The app only looks at your screen and draws on top of it. It never clicks or types for you.
 
 ## What it sends
 
 - **To the RuneScape Wiki:** only the question what the Voice of Seren is. You can turn this off in the settings.
-- **To the server of World Alert:** a random number that the app made up, what it just saw (Roar, pylons or the Voice), and how long it has been watching. Not your name, your chat or your screen. The server uses your IP address to count each home once, and only keeps a hash of it for a day. It is made for Cloudflare, which handles your IP address as it does for every website there. Its request logs are turned off. You can turn this off in the settings.
+- **To the server of World Alert:** a random number that the app made up, what it just saw (Roar, pylons or the Voice), and how long it has been watching. Not your name, your chat or your screen. The server uses your IP address to count each home once, and only keeps a hash of it for a day. It runs at Cloudflare, which handles your IP address as it does for every website there. Its request logs are turned off. You can turn this off in the settings.
 - **To the clan De Horizon:** nothing, unless you are a member and fill in your own clan code. Then it passes on that it saw a Roar, the pylons or the Voice, and how long ago. Your chat and screen never leave your computer.
 
 ## How false alerts are kept out
