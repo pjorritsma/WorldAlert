@@ -10,6 +10,8 @@ Alt1 app that recognises world-wide broadcasts in the RuneScape chat (Roar of Os
 - `scripts/share.js`: passes on events to the website of the clan De Horizon, only with the code of a member. It has to stay a request without OPTIONS: the code goes in the text, never in a header. After a refusal it waits, never let it keep trying.
 - `scripts/players.js`: shares with all players through a server, also without OPTIONS. The server isn't in this repository. Never write here how it judges reports, this repository is meant to be public. `playersUrl` in `app.js` is the real server, except on localhost: there it is a server on the same computer, so a test never reaches the real one. What both agreed on is in `tests/contract.json`, the server has the same file.
 - `scripts/app.js`: page, settings, sound and overlay. State is in `localStorage.worldAlert`.
+- `info.html`: opens in its own window with the i. Its report comes from `getReport` in `app.js`. Never put text from the chat in it, because players send it to others.
+- `scripts/version.js`: the version, shown in the information window. Raise it with every change of the app that goes online and describe the change for players in `CHANGELOG.md`, a test checks that both agree.
 - `scripts/clock.js`: a worker that makes the app update every second. Don't replace it by `setInterval` in the page: Alt1 1.6.0 uses Chromium 108, which can slow a hidden page down to once a minute.
 
 A time in the chat can be local or UTC. `checkClock` learns which one from a message that just came in, and the default is local. When in doubt an old broadcast is not shown, rather than a countdown that is wrong.

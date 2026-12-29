@@ -75,6 +75,53 @@ test("in Alt1", () => testApp({}, async browser => {
   assert.deepEqual(errors, []);
 }));
 
+// Opens in a window of its own, here in a frame because the test can only see one page
+test("the information window", () => testApp({}, async browser => {
+  const { errors, open, resize, run, show, waitFor } = browser;
+
+  await open("index.html");
+  await show(chat());
+  assert.ok(await waitFor('document.getElementById("status").textContent == "Watching the chat"'));
+  await run('window.open = (...args) => { window.__opened = args; }; document.getElementById("infoButton").click()');
+  assert.equal(await run("__opened[0]"), "info.html");
+
+  const report = await run("getReport()");
+
+  const version = await run("appVersion");
+
+  assert.equal(version, source("CHANGELOG.md").match(/^## (\d+\.\d+\.\d+) /m)[1], "the newest version is in CHANGELOG.md");
+  assert.equal(report[0], "World Alert " + version);
+  assert.ok(report.includes("Status: Watching the chat"), report.join("\n"));
+  assert.ok(report.includes("Chat windows: 1 found, 1 with text"), report.join("\n"));
+  assert.ok(!report.join().includes("hello there"), "no text from the chat");
+
+  await run(`new Promise(resolve => {
+    const frame = document.createElement("iframe");
+
+    frame.id = "info";
+    frame.src = "info.html";
+    frame.onload = () => {
+      frame.contentWindow.opener = window;
+      frame.contentDocument.getElementById("reportButton").click();
+      resolve();
+    };
+    document.body.appendChild(frame);
+  })`);
+  assert.deepEqual(await run('Array.from(document.getElementById("info").contentDocument.querySelectorAll("#report li"), line => line.textContent)'), report);
+
+  // On its own it can't reach the app, and says so
+  await resize(420, 640);
+  await open("info.html");
+  await run('document.getElementById("reportButton").click()');
+  assert.match(await run('document.getElementById("report").textContent'), /^Open this window with the i/);
+  assert.equal(await run('document.getElementById("version").textContent'), version);
+  assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"));
+  await run("scrollTo(0, document.body.scrollHeight)");
+  assert.ok(await run('fetch(document.querySelector("link[rel=stylesheet]").href).then(answer => answer.ok)'));
+  await picture(browser, "info");
+  assert.deepEqual(errors, []);
+}));
+
 // A browser slows down the timers of a hidden page. Here they don't run at all, so only the worker keeps the app going
 test("keeps watching while minimized", () => testApp({}, async ({ errors, open, run, send, show, waitFor }) => {
   await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.setInterval = () => 0;" });

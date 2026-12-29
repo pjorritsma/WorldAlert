@@ -77,6 +77,10 @@ body {
   cursor: pointer;
 }
 
+.icon-button + .icon-button {
+  margin-left: 5px;
+}
+
 .icon-button svg {
   width: 15px;
   height: 15px;
@@ -296,6 +300,58 @@ body {
   color: var(--muted);
   font-size: 11px;
   line-height: 14px;
+}
+
+/* ---------- Information ---------- */
+
+.page {
+  padding: 4px 6px;
+}
+
+.page section {
+  margin-bottom: 8px;
+  padding: 7px 12px 8px;
+}
+
+.page h2 {
+  margin: 0 0 4px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.page p,
+.page ul {
+  margin: 0 0 6px;
+}
+
+.page ul {
+  padding-left: 18px;
+}
+
+.page li {
+  margin-bottom: 3px;
+}
+
+#report {
+  margin: 8px 0 0;
+  padding: 6px 8px;
+  list-style: none;
+  background: #05080d;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.page footer {
+  color: var(--muted);
+  text-align: center;
+}
+
+.page a {
+  color: var(--gold);
 }
 
 /* ---------- Chat ---------- */

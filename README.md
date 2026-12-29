@@ -62,6 +62,8 @@ You can also pin the app to the toolbar of Alt1, to open it quickly.
 
 The chat has to be visible. The app knows three sizes of the chat font, try a smaller or larger one if it can't read yours.
 
+**Still not working?** Click the **i** in the app and then **Show what the app sees**. That text has nothing from your chat in it, so you can add it to your question.
+
 ## Try it on your computer
 
 1. Run `python serve.py` in this folder.

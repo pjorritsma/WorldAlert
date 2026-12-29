@@ -18,8 +18,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         name = self.path.split("?")[0]
 
-        if name in ("/", "/index.html"):
-            page = (root / "index.html").read_text("utf-8")
+        if name in ("/", "/index.html", "/info.html"):
+            page = (root / (name[1:] or "index.html")).read_text("utf-8")
             self.answer("text/html; charset=utf-8", re.sub(r'((?:src|href)=")((?:scripts|css)/[^"?]+)', with_version, page))
         elif name == "/appconfig.json":
             config = (root / "appconfig.json").read_text("utf-8")

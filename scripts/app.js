@@ -389,6 +389,29 @@ function startClock() {
   }
 }
 
+// For the information window, to find out why something doesn't work. No text from the chat, so it is safe to send to someone
+function getReport() {
+  const now = Date.now(), { windows } = chatReader;
+  const ago = time => time ? Math.floor((now - time) / minute) + " minutes ago" : "never";
+  const lines = [`World Alert ${window.appVersion}`, `Status: ${element("status").textContent}`];
+
+  if (hasAlt1) {
+    const missing = ["Pixel", "GameState", "Overlay"].filter(name => alt1["permission" + name] === false);
+
+    lines.push(
+      `Alt1: version ${alt1.version}, ${missing.length ? "not allowed: " + missing.join(", ") : "everything allowed"}`,
+      `Game: ${alt1.rsLinked ? `${alt1.rsWidth} x ${alt1.rsHeight}, scaling ${alt1.rsScaling || "unknown"}` : "not found"}`,
+      `Chat windows: ${windows.length} found, ${windows.filter(window => window.position).length} with text`,
+      `Chat last read: ${ago(lastRead)}`,
+      `Last new message: ${ago(tracker.lastMessage)}`
+    );
+  }
+
+  lines.push(`Sharing with other players: ${players.state}${players.number ? ", app number " + players.number : ""}`, `Clan code: ${share.state}`);
+
+  return lines;
+}
+
 // Outside Alt1 a screenshot can be pasted, to see what the app reads. It doesn't start a countdown
 async function testScreenshot(file) {
   const bitmap = await createImageBitmap(file);
@@ -483,6 +506,7 @@ element("forgetButton").addEventListener("click", () => {
   showShare();
 });
 
+element("infoButton").addEventListener("click", () => window.open("info.html", "_blank", "height=640,width=420"));
 element("settingsButton").addEventListener("click", () => element("settings").classList.toggle("d-none"));
 
 if (hasAlt1) {

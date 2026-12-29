@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>World Alert - Information</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="page">
+    <section class="panel">
+      <h2>Getting started</h2>
+      <p>Keep a chat window open in the game. The app reads it by itself, and alerts you when the Roar of Osseous or the shield pylons start. Click the gear to choose your alerts and the sound.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Voice of Seren</h2>
+      <p>When you are in Prifddinas, the app sees the icons of the two districts on your screen. Anywhere else it shows what other players or the RuneScape Wiki know, and that isn't every hour. Tick a district in the settings to get an alert for it.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Sharing with other players</h2>
+      <p>The app passes on what it sees, without your name or your chat. In return you see what enough other players saw, even if it started before you logged in. You can turn this off in the settings.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Keep it out of the way</h2>
+      <p>Minimize the app with the button at its top right. It keeps watching, and you still get the alerts. Don't close it, and don't minimize the game itself.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Is the chat not read?</h2>
+      <ul>
+        <li>The chat has to be visible, with nothing on top of it</li>
+        <li>Interface scaling has to be 100%</li>
+        <li>Broadcasts and game messages have to be on in that chat window</li>
+        <li>Turn on local timestamps in the chat box</li>
+        <li>Try a smaller or larger font for the chat</li>
+      </ul>
+      <button id="reportButton" class="button">Show what the app sees</button>
+      <ul id="report" class="d-none"></ul>
+    </section>
+
+    <footer>
+      Questions or feedback? Send a DM to <b>.pjotter</b> on Discord<br>
+      <a href="https://github.com/pjorritsma/WorldAlert" target="_blank" rel="noopener">More information on GitHub</a><br>
+      Based on <a href="https://github.com/Raphire/SusAlert" target="_blank" rel="noopener">SusAlert</a> by Raphire and <a href="https://github.com/NadyaNayme/VoiceOfSeren" target="_blank" rel="noopener">VoiceOfSeren</a> by Nadya<br>
+      Data from the <a href="https://runescape.wiki/w/Broadcasts" target="_blank" rel="noopener">RuneScape Wiki</a><br>
+      Made by PJ0tter. The app is free, you can <a href="https://ko-fi.com/pjotter" target="_blank" rel="noopener">support its development</a> ☕<br>
+      Version <span id="version"></span> · <a href="https://github.com/pjorritsma/WorldAlert/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a>
+    </footer>
+  </div>
+
+  <script src="scripts/version.js"></script>
+  <script>
+    // The app can still be an older version than this window, because Alt1 keeps files for a while
+    try {
+      document.getElementById("version").textContent = window.opener.appVersion || window.appVersion;
+    }
+    catch (e) {
+      document.getElementById("version").textContent = window.appVersion;
+    }
+
+    document.getElementById("reportButton").addEventListener("click", () => {
+      const list = document.getElementById("report");
+      let lines = ["Open this window with the i in the app, then it can show this."];
+
+      try {
+        lines = window.opener.getReport();
+      }
+      catch (e) {
+        console.log("Can't reach the app: " + e.message);
+      }
+
+      list.textContent = "";
+      lines.forEach(line => list.appendChild(document.createElement("li")).textContent = line);
+      list.classList.remove("d-none");
+    });
+  </script>
+</body>
+
+</html>
