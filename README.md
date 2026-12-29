@@ -26,6 +26,7 @@ The app only looks at your screen and draws on top of it. It never clicks or typ
 
 - **To the RuneScape Wiki:** only the question what the Voice of Seren is. You can turn this off in the settings.
 - **To the server of World Alert:** a random number that the app made up, what it just saw (Roar, pylons or the Voice), and how long it has been watching. Not your name, your chat or your screen. The server uses your IP address to count each home once, and only keeps a hash of it for a day. It runs at Cloudflare, which handles your IP address as it does for every website there. Its request logs are turned off. You can turn this off in the settings.
+- **To GitHub, where the app comes from:** only the question which version is the newest, once an hour.
 - **To the clan De Horizon:** nothing, unless you are a member and fill in your own clan code. Then it passes on that it saw a Roar, the pylons or the Voice, and how long ago. Your chat and screen never leave your computer.
 
 ## How false alerts are kept out

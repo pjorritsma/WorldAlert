@@ -328,6 +328,61 @@ async function askPlayers(now) {
   showPlayers();
 }
 
+let nextVersionCheck = 0;
+
+function isNewer(version, than) {
+  const numbers = version.split(".").map(Number), old = than.split(".").map(Number);
+  const i = numbers.findIndex((number, i) => number != old[i]);
+
+  return i >= 0 && numbers[i] > old[i];
+}
+
+// Alt1 can keep an old copy of the app for a long time, and players leave it open for days
+async function checkVersion(now) {
+  if (now < nextVersionCheck) {
+    return;
+  }
+
+  nextVersionCheck = now + hour;
+
+  try {
+    const text = await (await fetch("scripts/version.js", { cache: "reload" })).text();
+    const [, version] = text.match(/appVersion = "(\d+\.\d+\.\d+)"/) || [];
+
+    if (version && isNewer(version, window.appVersion)) {
+      setText("newVersionText", `Version ${version} is out`);
+      element("newVersion").classList.remove("d-none");
+    }
+  }
+  catch (e) {
+    console.log("Error: Can't check for a new version, " + e.message);
+  }
+}
+
+// Gets every file again before the page reloads, else the browser can still use the old ones
+async function getNewVersion() {
+  const own = Array.from(document.querySelectorAll("script[src], link[href]"), tag => tag.src || tag.href)
+    .filter(url => new URL(url).origin == location.origin);
+
+  element("updateButton").disabled = true;
+
+  try {
+    const answers = await Promise.all([location.href, "info.html", "scripts/clock.js", ...own].map(url => fetch(url, { cache: "reload" })));
+
+    if (answers.some(answer => !answer.ok)) {
+      throw new Error("a file is missing");
+    }
+
+    save();
+    location.reload();
+  }
+  catch (e) {
+    console.log("Error: Can't get the new version, " + e.message);
+    setText("newVersionText", "That didn't work, try again later");
+    element("updateButton").disabled = false;
+  }
+}
+
 function update() {
   const now = Date.now();
 
@@ -353,6 +408,7 @@ function update() {
 
   askPlayers(now);
   askWiki(now);
+  checkVersion(now);
   share.update(tracker, voice, now).then(changed => {
     if (changed) {
       save();
@@ -506,6 +562,7 @@ element("forgetButton").addEventListener("click", () => {
   showShare();
 });
 
+element("updateButton").addEventListener("click", getNewVersion);
 element("infoButton").addEventListener("click", () => window.open("info.html", "_blank", "height=640,width=420"));
 element("settingsButton").addEventListener("click", () => element("settings").classList.toggle("d-none"));
 

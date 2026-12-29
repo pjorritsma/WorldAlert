@@ -54,6 +54,11 @@ const fakeFetch = `
   window.__players = { events: {}, voice: null, number: "ABCD-1234", next: 30 };
   window.__fetch = window.fetch;
   window.fetch = async (url, options) => {
+    // __version is a version that is newer or older than this one, or null when the website can't be reached
+    if (url.endsWith("scripts/version.js") && window.__version !== undefined) {
+      return __version ? new Response('window.appVersion = "' + __version + '";') : Promise.reject(new Error("offline"));
+    }
+
     if (!/weirdgloop|pogovision|:8787/.test(url)) {
       return __fetch(url, options);
     }

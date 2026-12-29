@@ -75,6 +75,42 @@ test("in Alt1", () => testApp({}, async browser => {
   assert.deepEqual(errors, []);
 }));
 
+test("tells about a new version and gets it", () => testApp({}, async browser => {
+  const { errors, open, resize, run, show, waitFor } = browser;
+  const isShown = () => run('!document.getElementById("newVersion").classList.contains("d-none")');
+  const check = version => run(`__version = ${JSON.stringify(version)}; nextVersionCheck = 0; checkVersion(Date.now())`);
+
+  await open("index.html");
+  await show(chat(broadcast("Osseous has unleashed her mighty roar!")));
+  assert.ok(await waitFor('document.getElementById("roar").classList.contains("active")'));
+
+  for (const version of [await run("appVersion"), "0.9.9", null, "<b>9</b>"]) {
+    await check(version);
+    assert.equal(await isShown(), false, String(version));
+  }
+
+  assert.deepEqual(await run('[isNewer("1.10.0", "1.9.9"), isNewer("2.0.0", "1.9.9"), isNewer("1.9.9", "2.0.0"), isNewer("1.2.0", "1.2.0")]'),
+    [true, true, false, false]);
+
+  await check("99.0.0");
+  assert.equal(await isShown(), true);
+  assert.equal(await run('document.getElementById("newVersionText").textContent'), "Version 99.0.0 is out");
+  await picture(browser, "new-version");
+  await resize(230, 420);
+  assert.ok(await run("document.documentElement.scrollWidth <= innerWidth"), "fits in the smallest width");
+
+  // Without a connection the app keeps running, and it can be tried again
+  await run("window.__isOld = true; window.__real = fetch; window.fetch = async () => { throw new Error('offline'); }; getNewVersion()");
+  assert.match(await run('document.getElementById("newVersionText").textContent'), /^That didn't work/);
+  assert.equal(await run('document.getElementById("updateButton").disabled'), false);
+
+  await run('window.fetch = __real; document.getElementById("updateButton").click()');
+  assert.ok(await waitFor('!window.__isOld && document.readyState == "complete"'), "loaded again");
+  assert.equal(await isShown(), false);
+  assert.ok(await run('document.getElementById("roar").classList.contains("active")'), "the countdown is still there");
+  assert.deepEqual(errors, []);
+}));
+
 // Opens in a window of its own, here in a frame because the test can only see one page
 test("the information window", () => testApp({}, async browser => {
   const { errors, open, resize, run, show, waitFor } = browser;

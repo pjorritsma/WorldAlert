@@ -1,5 +1,9 @@
 # What's new
 
+## 1.1.0 (December 29, 2026)
+
+- The app tells you when there is a new version, and gets it with one click.
+
 ## 1.0.0 (December 29, 2026)
 
 The first version with a number.

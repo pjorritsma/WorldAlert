@@ -97,6 +97,25 @@ body {
   outline-offset: 1px;
 }
 
+#newVersion {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  padding: 5px 6px 5px 10px;
+  border-color: var(--gold);
+}
+
+#newVersionText {
+  flex: 1;
+  margin-right: 8px;
+}
+
+#newVersion .button {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+
 /* ---------- Events ---------- */
 
 .event {
