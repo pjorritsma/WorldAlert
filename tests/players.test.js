@@ -172,7 +172,7 @@ test("waits longer after each failure, and sends nothing when it's off", async (
 
   assert.equal(players.state, "failed");
   assert.equal(requests.length, 7, "after 1, 2, 4, 8, 15 and 15 minutes");
-  assert.deepEqual(requests.slice(0, 4).map(({ seen }) => Object.keys(seen).length), [1, 1, 0, 0], "not when it's old");
+  assert.deepEqual(requests.slice(0, 4).map(({ seen }) => Object.keys(seen).length), [1, 1, 1, 1], "it still helps others");
   players.turn(false);
   assert.equal(await players.update(events, voice, start + 90 * minute), false);
   assert.equal(new PlayerShare("", undefined, () => assert.fail()).state, "off");

@@ -34,7 +34,7 @@ class PlayerShare {
     const seen = {}, current = voice.current(now);
 
     for (const id in events.sightings) {
-      if (this.sent[id] !== events.sightings[id] && now - events.sightings[id] < 3 * minute) {
+      if (this.sent[id] !== events.sightings[id] && now - events.sightings[id] < worldEvents[id].minutes * minute) {
         seen[id] = now - events.sightings[id];
       }
     }

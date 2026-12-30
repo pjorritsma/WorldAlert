@@ -88,6 +88,13 @@ test("reads every chat window, and keeps what was read when one moves", () => {
   assert.deepEqual(reader.read().messages, []);
 });
 
+test("notices a time that doesn't fit between the others", () => {
+  const read = time => start(draw(lastLines([hello, ...broadcast(pylon, time), { text: "Welcome back", time: "12:01:00" }], 8))).read().messages;
+
+  assert.deepEqual(read("12:00:20").map(message => message.isInOrder), [true, true, true]);
+  assert.equal(read("12:50:20")[1].isInOrder, false);
+});
+
 test("a failed capture is not readable", () => {
   const reader = start(draw(lastLines([hello], 5)));
 

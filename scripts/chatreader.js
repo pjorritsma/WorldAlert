@@ -597,6 +597,15 @@ const GameChatReader = (function () {
         }
       });
 
+      // A misread time is mostly not between the times around it
+      const times = messages.map(({ text }) => hasTime(text) ? text.slice(1, 9) : null);
+
+      messages.forEach((message, i) => {
+        const before = times.slice(0, i).filter(Boolean).pop(), after = times.slice(i + 1).find(Boolean);
+
+        message.isInOrder = times[i] !== null && !(before > times[i]) && !(after < times[i]);
+      });
+
       return messages.filter(message => img || message.isNew);
     }
 

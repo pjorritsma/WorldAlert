@@ -14,7 +14,9 @@ Alt1 app that recognises world-wide broadcasts in the RuneScape chat (Roar of Os
 - `scripts/version.js`: the version, shown in the information window. Raise it with every change of the app that goes online and describe the change for players in `CHANGELOG.md`, a test checks that both agree. Every open app looks at this file each hour and offers the new version (`checkVersion` in `app.js`), so keep the line in this form.
 - `scripts/clock.js`: a worker that makes the app update every second. Don't replace it by `setInterval` in the page: Alt1 1.6.0 uses Chromium 108, which can slow a hidden page down to once a minute.
 
-A time in the chat can be local or UTC. `checkClock` learns which one from a message that just came in, and the default is local. When in doubt an old broadcast is not shown, rather than a countdown that is wrong.
+A time in the chat can be local or UTC. `checkClock` learns which one from a message that just came in, and the default is local. When in doubt an old broadcast is not shown, rather than a countdown that is wrong. A broadcast that was in the chat before the app started is only passed on to other players (`tracker.sightings`) once a new message proved which clock it is.
+
+`tracker.active` is for the white message that someone gets who comes to Kharid-et while the pylons are active. It only proves that they end within 30 minutes, so it's shown as "at most" and never passed on.
 
 What others saw is in `tracker.started` too, marked in `tracker.fromOthers`. Never pass that on, not to the server and not to the clan: a report is only what this app saw itself (`tracker.sightings`).
 

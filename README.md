@@ -19,6 +19,7 @@
 - **Alerts you** with a sound and a message on top of the game.
 - **Counts down**: 65 minutes for the Roar of Osseous on Anachronia, 30 minutes for the shield pylons at Kharid-et.
 - **Knows how much is left** when the broadcast was already in your chat before you opened the app. This needs times in the chat.
+- **Notices active pylons** when you come to Kharid-et and the game says so. It then shows the most time that can be left, because the game doesn't tell when they started.
 - **Shows the Voice of Seren** of this hour. When you are in Prifddinas it sees the icons on your screen, otherwise it asks the RuneScape Wiki. The wiki gets it from players too and doesn't know most hours. You can get an alert for the districts you choose.
 - **Shares with other players**, so you also know what started before you logged in. See below. This is new and needs enough players, so at first you will mostly see what your own app saw.
 
@@ -36,7 +37,7 @@ The app only looks at your screen and draws on top of it. It never clicks or typ
 Nobody can check a report with Jagex, so the apps check each other.
 
 - **Your own chat goes first.** When your app was watching and saw nothing, it ignores what others say.
-- **The time has to be right.** An app only reports a broadcast that just came in, and only if the time in the chat agrees.
+- **The time has to be right.** An app only reports a broadcast when it's certain when it started. For one that was in your chat before you opened the app, it first checks the clock of the chat with a new message.
 - **Others have to agree.** Nothing is shown until enough other apps saw it too. Apps that were watching and saw nothing count against it.
 - **Trust has to be earned.** New apps don't count yet, and a false report costs an app its trust.
 - **Only fixed values are accepted,** never a text, so nobody can send a message or a link.

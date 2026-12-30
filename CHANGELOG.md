@@ -1,5 +1,10 @@
 # What's new
 
+## 1.2.0 (December 30, 2026)
+
+- Did you open the app after a broadcast? When it's still in your chat, other players now get it too, with the right time.
+- When you come to Kharid-et while the shield pylons are active, the app shows that, with the most time that can be left.
+
 ## 1.1.1 (December 30, 2026)
 
 - The credits in the information window are correct now.

@@ -158,6 +158,35 @@ test("the information window", () => testApp({}, async browser => {
   assert.deepEqual(errors, []);
 }));
 
+test("comes to Kharid-et while the pylons are active", () => testApp({}, async browser => {
+  const { errors, open, run, show, waitFor } = browser, text = id => run(`document.getElementById("${id}").textContent`);
+  const active = { text: "The shield pylons are now active! While they remain so,", time: time() };
+
+  await open("index.html");
+  await show(chat(active));
+  assert.ok(await waitFor('document.getElementById("pylonTime").textContent == "Active"'), await text("lines"));
+  assert.match(await text("pylonState"), /^At most (30|29) minutes left\. More XP/);
+  assert.match(await run("__title"), /^Shield pylons max (30|29)m$/);
+  assert.deepEqual(await run("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"), [290, 360], "still fits");
+  await picture(browser, "at-most");
+  await open("index.html");
+  assert.ok(await waitFor('document.getElementById("pylonTime").textContent == "Active"'), "remembered after a restart");
+  assert.ok(await run('!__requests.some(([, body]) => (body || "").includes("pylon"))'), "not passed on");
+
+  // The broadcast was in the chat before the app started, and then a new message comes in
+  await run("localStorage.clear()");
+  await open("index.html");
+  const lines = [{ ...hello, time: time(12) }, broadcast("The shield pylons at Kharid-et are active!", 10)];
+
+  await show(draw(lastLines(lines, 8), { width: 560 }).toData());
+  assert.ok(await waitFor('document.getElementById("pylonTime").textContent.startsWith("19:")'), await text("pylonTime"));
+  await show(draw(lastLines([...lines, { text: "Welcome back", time: time() }], 8), { width: 560 }).toData());
+  assert.ok(await waitFor(`__requests.some(([, body]) => { const { pylon } = JSON.parse(body || "{}").seen || {}; return pylon > 9 * minute && pylon < 11 * minute; })`),
+    JSON.stringify(await run("getReport()")));
+  assert.ok((await run("getReport()")).includes("Clock of the chat: local time"));
+  assert.deepEqual(errors, []);
+}));
+
 // A browser slows down the timers of a hidden page. Here they don't run at all, so only the worker keeps the app going
 test("keeps watching while minimized", () => testApp({}, async ({ errors, open, run, send, show, waitFor }) => {
   await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.setInterval = () => 0;" });

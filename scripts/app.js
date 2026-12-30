@@ -28,6 +28,7 @@ const districtImages = {};
 
 tracker.fromOthers = saved.fromOthers || {};
 tracker.canSee = Boolean(saved.canSee);
+tracker.active = saved.active || {};
 
 let lastRead = 0; // When the chat was last readable
 let unreadable = 0;
@@ -38,7 +39,7 @@ let nextWiki = 0;
 function save() {
   localStorage[storageKey] = JSON.stringify({
     settings: settings, started: tracker.started, isUtc: tracker.isUtc, voice: { known: voice.known, previous: voice.previous },
-    code: share.code, sent: share.sent, fromOthers: tracker.fromOthers, canSee: tracker.canSee, playerId: players.id
+    code: share.code, sent: share.sent, fromOthers: tracker.fromOthers, canSee: tracker.canSee, active: tracker.active, playerId: players.id
   });
 }
 
@@ -66,16 +67,20 @@ function showEvents(now) {
 
   for (const id in worldEvents) {
     const event = worldEvents[id], left = tracker.left(id, now), start = tracker.started[id];
-    const end = start + event.minutes * minute;
+    const end = start + event.minutes * minute, atMost = Math.ceil(tracker.activeLeft(id, now) / minute);
 
-    element(id).classList.toggle("active", left > 0);
+    element(id).classList.toggle("active", left > 0 || atMost > 0);
     setText(id + "Place", event.place + (left && tracker.fromOthers[id] ? ", seen by other players" : ""));
-    setText(id + "Time", left ? formatLeft(left) : "");
+    setText(id + "Time", left ? formatLeft(left) : atMost ? "Active" : "");
     element(id + "Bar").style.width = left / (event.minutes * minute) * 100 + "%";
 
     if (left) {
       setText(id + "State", "Until " + clockTime(end) + ". " + event.effect + ".");
       active.push(event.name + " " + Math.ceil(left / minute) + "m");
+    }
+    else if (atMost) {
+      setText(id + "State", `At most ${atMost} ${atMost == 1 ? "minute" : "minutes"} left. ${event.effect}.`);
+      active.push(`${event.name} max ${atMost}m`);
     }
     else if (start === undefined) {
       setText(id + "State", "Not seen yet");
@@ -243,6 +248,11 @@ function readChat(now) {
 
   if (messages.length) {
     const fresh = tracker.observe(messages, now);
+
+    // What was seen on another world is only for this player
+    if (otherWorlds.includes(alt1.currentWorld)) {
+      tracker.stopWatching();
+    }
 
     save();
     alertEvents(fresh, now);
@@ -459,7 +469,10 @@ function getReport() {
       `Game: ${alt1.rsLinked ? `${alt1.rsWidth} x ${alt1.rsHeight}, scaling ${alt1.rsScaling || "unknown"}` : "not found"}`,
       `Chat windows: ${windows.length} found, ${windows.filter(window => window.position).length} with text`,
       `Chat last read: ${ago(lastRead)}`,
-      `Last new message: ${ago(tracker.lastMessage)}`
+      `Last new message: ${ago(tracker.lastMessage)}`,
+      `Clock of the chat: ${tracker.knowsClock ? tracker.isUtc ? "game time" : "local time" : "not known yet"}`,
+      ...Object.keys(worldEvents).map(id => `${worldEvents[id].name}: ` + (tracker.started[id] === undefined ? "no broadcast seen" :
+        `broadcast of ${ago(tracker.started[id])}${tracker.fromOthers[id] ? ", from other players" : ""}`))
     );
   }
 
