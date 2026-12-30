@@ -81,6 +81,6 @@ World Alert is free. Do you like it and want to give something back? You can [bu
 
 ## Credits
 
-The chat reader comes from [SusAlert v2](https://github.com/pjorritsma/SusAlert), which is based on [SusAlert by Raphire](https://github.com/Raphire/SusAlert). Finding the Voice of Seren is based on [VoiceOfSeren by Nadya](https://github.com/NadyaNayme/VoiceOfSeren), and the icons come from there. Texts and durations of the events were checked on the [RuneScape Wiki](https://runescape.wiki/w/Broadcasts), which also answers the question about the Voice.
+Finding the Voice of Seren is based on [VoiceOfSeren by Nadya](https://github.com/NadyaNayme/VoiceOfSeren), and the icons come from there. Texts and durations of the events were checked on the [RuneScape Wiki](https://runescape.wiki/w/Broadcasts), which also answers the question about the Voice.
 
 The icons of the districts are from RuneScape. Created using intellectual property belonging to Jagex Limited under the terms of [Jagex's Fan Content Policy](https://legal.jagex.com/docs/policies/fan-content-policy). This content is not endorsed by or affiliated with Jagex.

@@ -1,5 +1,9 @@
 # What's new
 
+## 1.1.1 (December 30, 2026)
+
+- The credits in the information window are correct now.
+
 ## 1.1.0 (December 29, 2026)
 
 - The app tells you when there is a new version, and gets it with one click.
