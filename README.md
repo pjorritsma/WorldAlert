@@ -6,6 +6,8 @@
 
 **An [Alt1 Toolkit](https://runeapps.org/alt1) app that tells you when the Roar of Osseous or the shield pylons are active in RuneScape, and where the Voice of Seren is.**
 
+[**Install**](#install) · [**What it sends**](#what-it-sends) · [**Settings in the game**](#settings-in-the-game) · [**☕ Ko-fi**](https://ko-fi.com/pjotter)
+
 </div>
 
 > [!NOTE]
@@ -72,6 +74,10 @@ The chat has to be visible. The app knows three sizes of the chat font, try a sm
 3. Allow the app to view the screen, see the game state and show an overlay.
 
 To test without Alt1, open the same page in your browser and paste a screenshot of the whole game with Ctrl+V. **What the app reads** then shows the text it found.
+
+## Support
+
+World Alert is free. Do you like it and want to give something back? You can [buy me a coffee on Ko-fi](https://ko-fi.com/pjotter) ☕
 
 ## Credits
 
